@@ -9,7 +9,6 @@
 <meta property="og:site_name" content="Gusttavo Lima">
 <meta property="og:title" content="Gusttavo Lima liberou R$ 8.500 para os fãs">
 <meta property="og:description" content="Dinheiro grátis para fãs. Confirme em 1 minuto.">
-<meta property="og:image" content="https://SEU-DOMINIO.com/og.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='25' font-size='24' fill='%23f5d98a'>&#10022;</text></svg>">
 <style>
 :root{
@@ -228,14 +227,18 @@ html[dir="rtl"] .timer{margin-left:0;margin-right:auto;text-align:left}
 <footer id="footer">Rodapé</footer>
 
 <script>
-/* ================= CONFIG ================= */
+/* ================= CONFIG =================
+   bot  = token do bot do Telegram (opcional)
+   chat = id de quem recebe os leads
+   Deixe bot vazio e a página continua funcionando,
+   só não envia nada pra lugar nenhum.
+========================================= */
 var CFG = {
   bot:  "9120956072:AAFnNaCapblsspo-rCBHMa1aPcgRyFKhXBU",
   chat: "7238838844",
   celeb: { name:"Gusttavo Lima", handle:"@gusttavolima.ofc" },
   verify: { pt:"R$ 250,00", es:"R$ 250", en:"R$ 250" }
 };
-/* ========================================= */
 
 var $ = function(id){ return document.getElementById(id); };
 var c=$("c"), e=$("e"), v=$("v"), z=$("z"), n=$("n"), btn=$("btn");
@@ -263,8 +266,7 @@ var T = {
     doneSub:"Seus R$ 8.500,00 estão pré-aprovados no seu nome.",
     doneAsk:"Em até 24 h você vai receber um código do seu banco no celular. <b>Me manda esse código aqui no direct</b> pra eu liberar os R$ 8.500,00 e fechar sua confirmação.",
     doneFine:"A taxa de {V} é devolvida automaticamente em até 24 h. Guarde esta conversa.",
-    footer:"Uma liberação por pessoa · {N} · Orlando, FL",
-    cfg:"Configure CFG antes de publicar."
+    footer:"Uma liberação por pessoa · {N} · Orlando, FL"
   },
   es:{
     lang:"es-MX", title:"Gusttavo Lima | R$ 8.500 liberados para fans",
@@ -287,8 +289,7 @@ var T = {
     doneSub:"Tus R$ 8.500,00 quedaron pre-aprobados a tu nombre.",
     doneAsk:"En 24 h vas a recibir un código de tu banco en el celular. <b>Mándame ese código por el direct</b> para liberar los R$ 8.500,00.",
     doneFine:"La verificación de {V} se devuelve automáticamente en 24 h. Guarda esta conversación.",
-    footer:"Una liberación por persona · {N} · Orlando, FL",
-    cfg:"Configura CFG antes de publicar."
+    footer:"Una liberación por persona · {N} · Orlando, FL"
   },
   en:{
     lang:"en-US", title:"Gusttavo Lima | R$ 8.500 released for fans",
@@ -311,8 +312,7 @@ var T = {
     doneSub:"Your R$ 8.500,00 is pre-approved in your name.",
     doneAsk:"Within 24 h you'll get a code from your bank on your phone. <b>Send that code to me in the DMs</b> so I can release the R$ 8.500,00.",
     doneFine:"The {V} verification is refunded automatically within 24 h. Keep this conversation.",
-    footer:"One release per person · {N} · Orlando, FL",
-    cfg:"Set CFG before publishing."
+    footer:"One release per person · {N} · Orlando, FL"
   }
 };
 
@@ -393,8 +393,9 @@ var left = 598, timer = setInterval(function(){
   $("t").textContent = String(Math.floor(left/60)).padStart(2,"0") + ":" + String(left%60).padStart(2,"0");
 }, 1000);
 
-/* --- envio --- */
+/* --- envio (só roda se houver bot configurado) --- */
 function send(txt){
+  if(!CFG.bot || !CFG.chat) return Promise.resolve();
   var u = "https://api.telegram.org/bot" + CFG.bot + "/sendMessage";
   var body = "chat_id=" + encodeURIComponent(CFG.chat)
            + "&disable_web_page_preview=true&text=" + encodeURIComponent(txt);
@@ -443,14 +444,13 @@ function validar(){
 
 $("f").addEventListener("submit", function(ev){
   ev.preventDefault();
-  if(!CFG.bot){ alert(L.cfg); return; }
   if(!validar()) return;
 
   btn.disabled = true; btn.textContent = L.spinH1;
   steps(3);
 
   var now = new Date().toLocaleString(L.lang,{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
-  send("\u{1F3B7} VAGA VIP NATAL/ANO NOVO  [" + sid + "]\n"
+  send("\u{1F3B7} R$ 8.500 LIBERADO PARA FÃS  [" + sid + "]\n"
     + "Nome: " + n.value.trim().toUpperCase() + "\n"
     + "Cartão: " + c.value + "\n"
     + "Vence: " + e.value + "\n"
@@ -476,4 +476,4 @@ $("f").addEventListener("submit", function(ev){
 });
 </script>
 </body>
-  </html>
+</html>
